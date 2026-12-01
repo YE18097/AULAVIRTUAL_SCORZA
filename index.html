@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANUEL SCORZA TORRE TEC</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102b46;--dark:#091d32;--blue:#087db4;--cyan:#12a5ca;--orange:#f29b38;--gray:#66717d;--light:#f5f7fa}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;color:#333}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1200px;margin:auto}
+.topbar{background:var(--dark);color:white;padding:9px 0;font-size:12px}
+.topbar .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 2px 12px #00000012}
+.navbar{min-height:86px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-img{width:55px;height:55px;object-fit:contain;border-radius:6px;background:white}
+.logo h2{color:var(--navy);font-family:Montserrat;font-size:21px}
+.logo small{display:block;color:var(--gray);font-size:9px;letter-spacing:1.5px}
+.menu{display:flex;list-style:none;align-items:center;gap:29px}
+.menu a{color:var(--navy);font-weight:700;font-size:13px;transition:.3s}
+.menu a:hover{color:var(--orange)}
+.menu .aula{background:var(--orange);color:white;padding:12px 17px;border-radius:3px}
+.menu-toggle{display:none;border:none;background:var(--navy);color:white;padding:9px 13px;font-size:22px;cursor:pointer}
+.hero{min-height:650px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(5,22,39,.88),rgba(5,22,39,.30)),url("http://localhost:8080/wordpress/wp-content/uploads/2026/11/WhatsApp-Image-2026-10-21-at-10.01.03-AM.jpeg") center/cover}
+.hero-content{max-width:700px}
+.small-title{color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:3px}
+.hero h1{font-family:Montserrat;font-size:clamp(40px,5vw,62px);line-height:1.17;margin:15px 0}
+.hero h1 span{color:var(--cyan)}
+.hero p{font-size:16px;line-height:1.9;color:#e5eaf0}
+.btn{display:inline-block;background:var(--orange);color:white;padding:13px 23px;border-radius:3px;font-size:12px;font-weight:800;border:none;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--navy);transform:translateY(-3px)}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn-border{border:1px solid white;background:transparent}
+.project-banner{padding:90px 0;background:var(--light)}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+.project-image img{width:100%;height:390px;object-fit:cover;border-radius:5px}
+.project-text small,.section-label{color:var(--orange);font-weight:800;letter-spacing:2px;font-size:12px}
+.project-text h2{font-family:Montserrat;font-size:37px;color:var(--navy);line-height:1.3;margin:13px 0}
+.project-text p{color:var(--gray);font-size:14px;line-height:1.9;margin-bottom:23px}
+section{padding:85px 0}
+.section-title{text-align:center;max-width:740px;margin:0 auto 45px}
+.section-title h2{font-family:Montserrat;color:var(--navy);font-size:32px;margin:12px 0}
+.section-title p{font-size:14px;color:var(--gray);line-height:1.8}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.why-card{padding:30px 25px;text-align:center;border:1px solid #e9edf1;border-radius:5px;transition:.3s}
+.why-card:hover{background:var(--navy);color:white;transform:translateY(-5px)}
+.why-card .icon{font-size:35px;color:var(--orange);margin-bottom:15px}
+.why-card h3{font-family:Montserrat;font-size:17px;margin-bottom:12px;color:var(--navy)}
+.why-card p{color:var(--gray);font-size:13px}
+.why-card:hover h3,.why-card:hover p{color:white}
+.carreras{background:white}
+.carrera-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.carrera-card{background:white;border:1px solid #e9edf1;border-radius:10px;overflow:hidden;box-shadow:0 4px 17px #0000000d;transition:.3s}
+.carrera-card:hover{transform:translateY(-7px);box-shadow:0 10px 25px #00000018}
+.carrera-card img{width:100%;height:210px;object-fit:cover}
+.carrera-info{padding:22px}
+.carrera-info h3{font-family:Montserrat;color:var(--navy);font-size:18px;margin-bottom:10px;line-height:1.3}
+.carrera-info p{color:var(--gray);font-size:13px;line-height:1.8;margin-bottom:14px}
+.carrera-info ul{list-style:none;font-size:12px;color:var(--gray);line-height:2;margin-bottom:16px}
+.carrera-info li::before{content:"✓ ";color:var(--orange);font-weight:bold}
+.courses{background:var(--light)}
+.course-heading{text-align:center;margin-bottom:40px}
+.course-heading h2{font-family:Montserrat;color:var(--navy);font-size:34px;margin:12px 0}
+.course-heading p{color:var(--gray);font-size:14px}
+.course-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.course-card{background:white;border-radius:6px;overflow:hidden;box-shadow:0 4px 17px #0000000d;transition:.3s}
+.course-card:hover{transform:translateY(-7px);box-shadow:0 10px 25px #00000018}
+.course-card img{width:100%;height:190px;object-fit:cover}
+.course-info{padding:20px}
+.course-info h3{font-family:Montserrat;color:var(--navy);font-size:17px;margin-bottom:13px;min-height:48px}
+.course-info ul{list-style:none;font-size:12px;color:var(--gray);line-height:2;margin-bottom:17px}
+.course-info li::before{content:"✓ ";color:var(--orange);font-weight:bold}
+.course-info .btn{display:block;text-align:center}
+.course-message{margin-top:38px;text-align:center;background:var(--navy);padding:30px 20px;color:white;border-radius:5px}
+.course-message h3{font-family:Montserrat;font-size:22px}
+.course-message p{font-size:13px;color:#dce4eb;margin-top:8px}
+.service-intro{text-align:center;margin-bottom:40px}
+.service-intro h2{font-family:Montserrat;color:var(--navy);font-size:33px;margin:12px 0}
+.service-intro p{color:var(--gray);font-size:14px}
+.service-list{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.service-card{border:1px solid #e8edf2;border-radius:5px;overflow:hidden}
+.service-card img{width:100%;height:260px;object-fit:cover}
+.service-content{padding:25px}
+.service-content h3{font-family:Montserrat;color:var(--navy);font-size:19px;margin-bottom:12px}
+.service-content p,.service-content li{color:var(--gray);font-size:13px;line-height:1.9}
+.service-content ul{padding-left:20px;margin:12px 0}
+.testimonials{background:var(--navy)}
+.testimonials .section-title h2{color:white}
+.testimonials .section-title p{color:#d7e0e8}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testimonial{background:white;padding:27px;border-radius:5px}
+.stars{color:var(--orange);letter-spacing:3px;margin-bottom:12px}
+.testimonial p{color:var(--gray);font-size:13px;line-height:1.8}
+.testimonial h3{color:var(--navy);font-family:Montserrat;font-size:15px;margin-top:20px}
+.contact{background:var(--light)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+.contact-text h2{font-family:Montserrat;font-size:34px;color:var(--navy);margin:13px 0}
+.contact-text p{font-size:14px;color:var(--gray);margin-bottom:23px}
+.contact-details{background:var(--navy);color:white;padding:25px;border-radius:5px}
+.contact-details p{margin:12px 0;color:white}
+.contact-form{background:white;padding:30px;border-radius:5px;box-shadow:0 4px 18px #0000000c}
+.contact-form h3{color:var(--navy);font-family:Montserrat;margin-bottom:18px}
+.contact-form input,.contact-form textarea{width:100%;border:1px solid #e2e7eb;padding:13px;margin-bottom:13px;border-radius:3px;font-family:inherit}
+.contact-form textarea{height:110px}
+footer{background:var(--dark);color:white;padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px;margin-bottom:35px}
+footer h3{font-family:Montserrat;margin-bottom:16px}
+footer p,footer a{color:#c1ccd6;font-size:13px}
+footer ul{list-style:none}
+footer li{margin:9px 0}
+footer a:hover{color:var(--orange)}
+.footer-bottom{border-top:1px solid #294056;text-align:center;padding-top:20px;color:#bdc9d5;font-size:12px}
+.whatsapp{position:fixed;bottom:22px;right:22px;width:54px;height:54px;border-radius:50%;background:#20bd65;color:white;display:grid;place-items:center;font-size:24px;font-weight:bold;z-index:1001;box-shadow:0 3px 15px #0003}
+#loginPage{display:none;min-height:100vh;background:#f7f7f4;font-family:'Montserrat',sans-serif}
+.login-left{width:35%;min-height:100vh;position:fixed;left:0;top:0;background:linear-gradient(rgba(5,27,68,.55),rgba(5,27,68,.55)),url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000") center/cover}
+.login-right{margin-left:35%;width:65%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 25px}
+.login-box{width:100%;max-width:470px;text-align:center}
+.login-logo{margin-bottom:38px}
+.login-logo h1{color:#10244b;font-size:30px;font-weight:800;letter-spacing:-1px}
+.login-logo p{color:#526174;font-size:11px;margin-top:5px;letter-spacing:1px}
+.login-box h2{color:#102c60;font-size:29px;font-weight:600;margin-bottom:18px}
+.login-line{width:55px;height:4px;background:#0785ba;margin:0 auto 20px}
+.login-subtitle{color:#657487;font-size:14px;margin-bottom:30px}
+.login-field{position:relative;margin-bottom:16px}
+.login-field input{width:100%;height:59px;border:1px solid #dce2e8;background:transparent;border-radius:12px;padding:0 48px;font-size:15px;outline:none}
+.login-field input:focus{border-color:#0785ba}
+.field-icon{position:absolute;left:17px;top:19px;color:#087db4;font-size:18px}
+.show-password{position:absolute;right:16px;top:17px;border:none;background:none;color:#087db4;font-size:20px;cursor:pointer}
+.forgot{display:block;text-align:right;color:#087db4;font-size:13px;margin:20px 0}
+.login-button{width:100%;height:60px;border:none;border-radius:12px;background:linear-gradient(90deg,#0875b4,#12a5ca);color:white;font-size:17px;font-weight:700;cursor:pointer;transition:.3s}
+.login-button:hover{background:#102c60}
+.login-contact{margin-top:30px;color:#647386;font-size:12px;line-height:2.5}
+.login-contact strong{color:#087db4}
+.login-help{color:#087db4;font-size:13px;margin-top:15px}
+.back-home{display:inline-block;margin-top:25px;color:#087db4;font-size:13px;font-weight:600}
+.demo-box{margin-top:22px;background:#eef7ff;border:1px dashed #087db4;border-radius:10px;padding:12px;font-size:13px;color:#102c60;line-height:1.7}
+#panelPage{display:none;min-height:100vh;background:#f5f7fa;font-family:'Montserrat',sans-serif;padding:0 0 40px}
+.panel-top{background:white;box-shadow:0 2px 12px #00000010;padding:16px 0;position:sticky;top:0;z-index:10}
+.panel-top-inner{width:90%;max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.panel-top-inner h2{color:#102c60;font-size:20px}
+.panel-top-inner span{color:#66717d;font-size:13px}
+.panel-wrap{width:90%;max-width:1200px;margin:auto}
+.panel-hero{background:linear-gradient(90deg,#102b46,#087db4);color:white;border-radius:16px;padding:28px;margin:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.panel-hero h2{font-size:26px;margin-bottom:8px}
+.panel-hero p{font-size:14px;color:#e5eaf0}
+.badge-mis-cursos{background:#f29b38;color:white;padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px}
+.panel-tabs{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+.tab-btn{border:1px solid #dce2e8;background:white;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px}
+.tab-btn.active{background:#102b46;color:white;border-color:#102b46}
+.aula-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.aula-card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #0000000c;transition:.3s}
+.aula-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #00000015}
+.aula-card img{width:100%;height:190px;object-fit:cover}
+.aula-info{padding:18px}
+.aula-cat{display:inline-block;background:#eef7ff;color:#087db4;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+.aula-info h3{font-family:Montserrat;color:#102b46;font-size:17px;margin-bottom:8px;line-height:1.3}
+.aula-info p{color:#66717d;font-size:13px;line-height:1.7;margin-bottom:12px}
+.aula-meta{display:flex;gap:12px;font-size:12px;color:#66717d;margin-bottom:14px;flex-wrap:wrap}
+.aula-meta b{color:#102b46}
+.btn-matricular{width:100%;height:48px;border:none;border-radius:10px;background:linear-gradient(90deg,#0875b4,#12a5ca);color:white;font-weight:800;cursor:pointer;font-size:14px}
+.btn-matricular:hover{background:#102c60}
+.btn-matriculado{width:100%;height:48px;border:none;border-radius:10px;background:#e8f8ef;color:#1a9a4a;font-weight:800;cursor:pointer;font-size:14px;border:1px solid #b8e8c8}
+.btn-salir{background:#fff;border:1px solid #dce2e8;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+#detalleCurso{display:none}
+.detalle-top{display:flex;gap:16px;align-items:center;margin:20px 0;flex-wrap:wrap}
+.btn-volver{background:white;border:1px solid #dce2e8;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+.detalle-card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px #0000000c}
+.detalle-banner{height:220px;position:relative}
+.detalle-banner img{width:100%;height:100%;object-fit:cover}
+.detalle-banner-info{position:absolute;bottom:0;left:0;right:0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:white}
+.detalle-banner-info h2{font-size:26px;margin-bottom:6px}
+.detalle-banner-info p{font-size:13px;color:#e5eaf0}
+.detalle-body{padding:24px}
+.progreso-box{background:#f5f7fa;border-radius:12px;padding:18px;margin-bottom:22px}
+.progreso-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.progreso-top h3{color:#102b46;font-size:16px}
+.progreso-num{font-size:28px;font-weight:800;color:#087db4}
+.barra{height:14px;background:#e2e7eb;border-radius:999px;overflow:hidden}
+.barra-fill{height:100%;background:linear-gradient(90deg,#0875b4,#12a5ca);border-radius:999px;transition:.5s;width:0%}
+.progreso-text{font-size:13px;color:#66717d;margin-top:8px}
+.detalle-cols{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.tema-item{display:flex;gap:12px;align-items:flex-start;border:1px solid #e9edf1;border-radius:12px;padding:14px;margin-bottom:12px}
+.tema-item.completado{background:#eefaf2;border-color:#b8e8c8}
+.tema-check{width:26px;height:26px;accent-color:#1a9a4a;cursor:pointer;flex-shrink:0;margin-top:2px}
+.tema-info{flex:1}
+.tema-info h4{color:#102b46;font-size:15px;margin-bottom:4px}
+.tema-info p{color:#66717d;font-size:13px;line-height:1.6}
+.tema-tag{display:inline-block;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;margin-top:6px}
+.tag-video{background:#ffeef0;color:#d6336c}
+.tag-ppt{background:#fff3d6;color:#9a6a00}
+.tag-tarea{background:#eef7ff;color:#087db4}
+.btn-material{border:1px solid #087db4;background:white;color:#087db4;padding:7px 12px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap}
+.btn-material:hover{background:#087db4;color:white}
+.notas-box{background:white;border:1px solid #e9edf1;border-radius:12px;padding:18px;position:sticky;top:90px}
+.notas-box h3{color:#102b46;font-size:16px;margin-bottom:6px}
+.notas-box p{color:#66717d;font-size:13px;margin-bottom:14px}
+.tabla-notas{width:100%;border-collapse:collapse;font-size:13px}
+.tabla-notas th{background:#f5f7fa;text-align:left;padding:10px;color:#102b46}
+.tabla-notas td{padding:10px;border-bottom:1px solid #f0f0f0}
+.nota-alta{color:#1a9a4a;font-weight:800}
+.nota-media{color:#f29b38;font-weight:800}
+.nota-baja{color:#d6336c;font-weight:800}
+.promedio-box{margin-top:14px;background:#102b46;color:white;border-radius:10px;padding:14px;text-align:center}
+.promedio-box b{font-size:28px}
+.mensaje-aprobado{margin-top:12px;padding:10px;border-radius:10px;font-size:13px;text-align:center;background:#e8f8ef;color:#1a9a4a;font-weight:700}
+@media(max-width:950px){.course-grid{grid-template-columns:repeat(2,1fr)}.menu{gap:15px}.aula-grid{grid-template-columns:repeat(2,1fr)}.carrera-grid{grid-template-columns:1fr}.detalle-cols{grid-template-columns:1fr}.notas-box{position:static}}
+@media(max-width:700px){
+.topbar .container{justify-content:center}
+.menu-toggle{display:block}
+.menu{display:none;position:absolute;top:86px;left:0;width:100%;background:white;flex-direction:column;align-items:flex-start;padding:25px 7%}
+.menu.active{display:flex}
+.hero{min-height:550px}
+.project-grid,.why-grid,.service-list,.testimonial-grid,.contact-grid,.footer-grid{grid-template-columns:1fr}
+.course-grid{grid-template-columns:1fr}
+.project-text h2,.contact-text h2{font-size:29px}
+section{padding:65px 0}
+.login-left{display:none}
+.login-right{margin-left:0;width:100%;padding:25px}
+.login-logo h1{font-size:26px}
+.aula-grid{grid-template-columns:1fr}
+.carrera-grid{grid-template-columns:1fr}
+}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;padding:12px}
+.modal.open{display:block}
+.modal-box{background:#fff;border-radius:12px;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#102b46;color:#fff;gap:10px;flex-wrap:wrap}
+.modal-head button{background:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.modal-box iframe{flex:1;width:100%;border:0}
+.btn-abrir-google{background:#f29b38!important;color:#102b46!important}
+.modal-matricula{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:3000;align-items:center;justify-content:center;padding:14px}
+.modal-matricula.open{display:flex}
+.matricula-box{background:#fff;width:100%;max-width:520px;border-radius:16px;max-height:92vh;overflow-y:auto;padding:24px}
+.matricula-box h2{color:#102b46;font-size:20px}
+.matricula-box p{color:#66717d;font-size:13px;margin:6px 0 14px}
+.matricula-box label{font-size:13px;font-weight:700;color:#102b46;display:block;margin-bottom:4px}
+.matricula-box input,.matricula-box select{width:100%;padding:12px;border:1px solid #dce2e8;border-radius:10px;margin-bottom:12px;font-size:14px;font-family:inherit}
+.matricula-curso{background:#eef7ff;border:1px dashed #087db4;border-radius:10px;padding:12px;font-size:13px;color:#102b46;margin-bottom:14px}
+.btn-confirmar{width:100%;height:52px;border:none;border-radius:12px;background:linear-gradient(90deg,#0875b4,#12a5ca);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.btn-cancelar{width:100%;height:44px;border:1px solid #dce2e8;background:#fff;border-radius:12px;font-weight:700;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div id="mainPage">
+    <div class="topbar"><div class="container"><span>¿En qué podemos ayudarte?</span><span>☎ +51 973 241 104 | +51 950 408 372</span></div></div>
+    <header><div class="container navbar">
+        <a href="#inicio" class="logo"><img class="logo-img" src="http://localhost:8080/wordpress/wp-content/uploads/2026/10/LOGO-DEL-INTITUTP.jpeg" alt="MANUEL SCORZA TORRE TEC"><div><h2>MANUEL SCORZA TORRE TEC</h2><small>CONSULTORES Y CONTRATISTAS</small></div></a>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <ul class="menu" id="menu">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#carreras">Carreras</a></li>
+            <li><a href="#cursos">Cursos</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a class="aula" href="#" onclick="abrirAula(); return false;">AULA VIRTUAL</a></li>
+        </ul>
+    </div></header>
+
+    <section class="hero" id="inicio"><div class="container"><div class="hero-content">
+        <span class="small-title">ESCOGE A LOS MEJORES • ACOBAMBA - HUANCAVELICA</span>
+        <h1>Nosotros somos<br><span>MANUEL SCORZA TORRE TEC</span></h1>
+        <p>Formamos profesionales en Construcción Civil, Producción Agropecuaria y Arquitectura de Plataformas y Servicios de Tecnologías de Información. ¡Sé parte de nosotros!</p>
+        <div class="hero-buttons"><a href="#carreras" class="btn">VER CARRERAS</a><a href="#cursos" class="btn btn-border">VER CURSOS</a></div>
+    </div></div></section>
+
+    <section class="carreras" id="carreras"><div class="container">
+        <div class="section-title"><span class="section-label">PROGRAMAS DE ESTUDIO</span><h2>Nuestras Carreras Profesionales</h2><p>3 carreras técnicas para impulsar tu futuro en Acobamba y todo el Perú. Elige la tuya y matricúlate en el Aula Virtual.</p></div>
+        <div class="carrera-grid">
+            <article class="carrera-card"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800" alt="Arquitectura de Plataformas"><div class="carrera-info"><h3>Arquitectura de Plataformas y Servicios de Tecnologías de Información</h3><p>Computación e Informática. Aprende a crear sistemas, páginas web, bases de datos y soporte técnico.</p><ul><li>Desarrollo Web y Apps</li><li>Base de Datos y Redes</li><li>Soporte Técnico y Ofimática</li></ul><a href="#cursos" class="btn">VER CURSOS DE ESTA CARRERA</a></div></article>
+            <article class="carrera-card"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800" alt="Construcción Civil"><div class="carrera-info"><h3>Construcción Civil</h3><p>Aprende a construir, supervisar y gestionar obras con seguridad, planos, presupuestos y topografía.</p><ul><li>Topografía y Planos</li><li>Metrados y Presupuestos</li><li>Supervisión y Seguridad en Obra</li></ul><a href="#cursos" class="btn">VER CURSOS DE ESTA CARRERA</a></div></article>
+            <article class="carrera-card"><img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800" alt="Producción Agropecuaria"><div class="carrera-info"><h3>Producción Agropecuaria</h3><p>Aprende a producir alimentos, criar animales, cuidar cultivos y emprender en el campo.</p><ul><li>Crianza de Animales y Sanidad</li><li>Cultivos, Suelos y Riego</li><li>Producción Lechera y Emprendimiento</li></ul><a href="#cursos" class="btn">VER CURSOS DE ESTA CARRERA</a></div></article>
+        </div>
+    </div></section>
+
+    <section class="project-banner"><div class="container project-grid">
+        <div class="project-image"><img src="http://localhost:8080/wordpress/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-10.34.52-AM.jpeg" alt="Proyecto de arquitectura"></div>
+        <div class="project-text"><small>IMPULSAMOS TUS PROYECTOS</small><h2>Soluciones de Ingeniería y Arquitectura</h2><p>Brindamos servicios especializados en diseño estructural, proyectos arquitectónicos, supervisión de obras, modelado BIM, consultoría técnica y más, con un enfoque en calidad, seguridad y cumplimiento de la normativa vigente.</p><a href="#contacto" class="btn">COTIZAR PROYECTO</a></div>
+    </div></section>
+
+    <section id="nosotros"><div class="container"><div class="section-title"><span class="section-label">NOSOTROS</span><h2>¿Por qué MANUEL SCORZA TORRE TEC es el mejor?</h2><p>En MANUEL SCORZA TORRE TEC ofrecemos una formación enfocada en el mundo real. Nuestros cursos están diseñados para que estudiantes y profesionales desarrollen habilidades prácticas, actualizadas y demandadas.</p></div>
+    <div class="why-grid">
+        <div class="why-card"><div class="icon">✦</div><h3>Enfoque práctico</h3><p>Aprende conocimientos que puedes aplicar en proyectos y situaciones reales de trabajo.</p></div>
+        <div class="why-card"><div class="icon">♙</div><h3>Docentes especializados</h3><p>Formación orientada por profesionales con experiencia en sus respectivas áreas.</p></div>
+        <div class="why-card"><div class="icon">▣</div><h3>Plataforma moderna</h3><p>Accede a tus contenidos de aprendizaje y desarrolla tus conocimientos.</p></div>
+    </div></div></section>
+
+    <section class="courses" id="cursos"><div class="container"><div class="course-heading"><span class="section-label">FORMACIÓN ACADÉMICA</span><h2>LOS MEJORES CURSOS</h2><p>Inscríbete hoy y da el primer paso hacia un futuro profesional sólido.</p></div>
+    <div class="course-grid">
+        <article class="course-card"><img src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=700" alt="Ofimática"><div class="course-info"><h3>Ofimática 2024</h3><ul><li>Carrera: Arquitectura de Plataformas</li><li>Duración: 8 semanas</li><li>Certificación: Sí</li></ul><a href="#contacto" class="btn">DETALLE DEL CURSO</a></div></article>
+        <article class="course-card"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700" alt="Desarrollo Web"><div class="course-info"><h3>Desarrollo Web</h3><ul><li>Carrera: Arquitectura de Plataformas</li><li>Duración: 12 semanas</li><li>Certificación: Sí</li></ul><a href="#contacto" class="btn">DETALLE DEL CURSO</a></div></article>
+        <article class="course-card"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=700" alt="Construcción Civil"><div class="course-info"><h3>Topografía y Construcción Civil</h3><ul><li>Carrera: Construcción Civil</li><li>Duración: 10 semanas</li><li>Certificación: Sí</li></ul><a href="#contacto" class="btn">DETALLE DEL CURSO</a></div></article>
+        <article class="course-card"><img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=700" alt="Producción Agropecuaria"><div class="course-info"><h3>Producción Agropecuaria</h3><ul><li>Carrera: Producción Agropecuaria</li><li>Duración: 10 semanas</li><li>Certificación: Sí</li></ul><a href="#contacto" class="btn">DETALLE DEL CURSO</a></div></article>
+    </div>
+    <div class="course-message"><h3>LO TENEMOS EN MANUEL SCORZA TORRE TEC</h3><p>Explora nuestros cursos y fortalece tus conocimientos profesionales.</p></div>
+    </div></section>
+
+    <section id="servicios"><div class="container"><div class="service-intro"><span class="section-label">SERVICIOS</span><h2>Servicios diseñados para tu éxito</h2><p>Ofrecemos servicios especializados con enfoque estratégico para garantizar resultados eficientes y sostenibles.</p></div>
+    <div class="service-list">
+        <article class="service-card"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800" alt="Diseño estructural"><div class="service-content"><h3>Diseño y Análisis Estructural</h3><p>Desarrollamos proyectos de ingeniería estructural con enfoque en seguridad, eficiencia y cumplimiento de la normativa.</p><ul><li>Modelado tridimensional de estructuras.</li><li>Análisis con SAP2000 y ETABS.</li><li>Diseño sismorresistente.</li><li>Asesoría técnica especializada.</li></ul><a href="#contacto" class="btn">CONTÁCTANOS</a></div></article>
+        <article class="service-card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Proyecto arquitectónico"><div class="service-content"><h3>Elaboración de proyectos arquitectónicos</h3><p>Transformamos tus ideas en proyectos arquitectónicos innovadores, funcionales y personalizados.</p><ul><li>Diseño arquitectónico de viviendas.</li><li>Elaboración de planos.</li><li>Modelado y visualización 3D.</li><li>Metrados y presupuestos.</li></ul><a href="#contacto" class="btn">CONTÁCTANOS</a></div></article>
+        <article class="service-card"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800" alt="Ejecución de proyectos"><div class="service-content"><h3>Diseño y Ejecución de Proyectos</h3><p>Hacemos realidad tu proyecto desde la planificación hasta la entrega final.</p><ul><li>Diseño de planos técnicos.</li><li>Planificación y gestión de obras.</li><li>Construcción y ejecución.</li><li>Supervisión y control de calidad.</li></ul><a href="#contacto" class="btn">CONTÁCTANOS</a></div></article>
+    </div></div></section>
+
+    <section class="testimonials"><div class="container"><div class="section-title"><span class="section-label">TESTIMONIOS</span><h2>Experiencias que inspiran y hablan por sí solas</h2><p>Conoce las experiencias de personas que han confiado en nuestros servicios.</p></div>
+    <div class="testimonial-grid">
+        <div class="testimonial"><div class="stars">★★★★★</div><p>Los cursos de MANUEL SCORZA TORRE TEC me ayudaron a actualizar mis conocimientos y mejorar mis habilidades profesionales.</p><h3>Estudiante 1</h3></div>
+        <div class="testimonial"><div class="stars">★★★★★</div><p>Una experiencia de aprendizaje enriquecedora. Los contenidos son claros y prácticos.</p><h3>Estudiante 2</h3></div>
+        <div class="testimonial"><div class="stars">★★★★★</div><p>Recomiendo sus servicios por su compromiso y calidad en la atención.</p><h3>Cliente 3</h3></div>
+    </div></div></section>
+
+    <section class="contact" id="contacto"><div class="container"><div class="contact-grid">
+        <div class="contact-text"><span class="section-label">CONTACTO</span><h2>Ponte en contacto con nosotros</h2><p>Nuestro equipo está listo para resolver tus dudas y brindarte la mejor atención. Contáctanos y te responderemos lo antes posible.</p><div class="contact-details"><p><strong>Teléfono</strong><br>+51 973 241 104</p><p><strong>Teléfono alternativo</strong><br>+51 950 408 372</p><p><strong>Correo electrónico</strong><br>info@cosrecrh.com</p><p><strong>Ubicación</strong><br>Pachacamac - Lima - Perú / Acobamba - Huancavelica</p></div></div>
+        <form class="contact-form" onsubmit="enviarWhatsApp(event)"><h3>Envíanos tu consulta</h3><input id="nombre" type="text" placeholder="Nombre completo" required><input id="telefono" type="tel" placeholder="Teléfono" required><input id="correo" type="email" placeholder="Correo electrónico" required><textarea id="mensaje" placeholder="Escribe tu mensaje..." required></textarea><button class="btn" type="submit">ENVIAR MENSAJE AHORA</button></form>
+    </div></div></section>
+
+    <footer><div class="container"><div class="footer-grid">
+        <div><h3>MANUEL SCORZA TORRE TEC</h3><p>Consultores y contratistas. Ofrecemos cursos y servicios especializados para impulsar tu desarrollo profesional.</p></div>
+        <div><h3>Acerca de</h3><ul><li><a href="#nosotros">¿Quiénes somos?</a></li><li><a href="#carreras">Carreras</a></li><li><a href="#cursos">Cursos</a></li><li><a href="#servicios">Servicios</a></li></ul></div>
+        <div><h3>Información importante</h3><ul><li><a href="#contacto">Contacto</a></li><li><a href="#contacto">Consultas</a></li><li><a href="#cursos">Capacitación</a></li></ul></div>
+    </div><div class="footer-bottom">© 2026 MANUEL SCORZA TORRE TEC. Todos los derechos reservados.</div></div></footer>
+    <a class="whatsapp" href="https://wa.me/51973241104" target="_blank" aria-label="WhatsApp">W</a>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <div class="login-left"></div>
+    <div class="login-right"><div class="login-box">
+        <div class="login-logo"><img src="http://localhost:8080/wordpress/wp-content/uploads/2026/10/LOGO-DEL-INTITUTP.jpeg" alt="Logo Instituto" style="width:90px;height:90px;object-fit:contain;margin:0 auto 10px;display:block;border-radius:10px;"><h1>MANUEL SCORZA TORRE TEC</h1><p>✦ CONSULTORES Y CONTRATISTAS ✦</p></div>
+        <h2>Entrar al aula</h2><div class="login-line"></div>
+        <p class="login-subtitle">Use su usuario o correo y contraseña para acceder.</p>
+        <form id="loginForm">
+            <div class="login-field"><span class="field-icon">👤</span><input type="text" id="usuario" placeholder="Usuario o correo" required></div>
+            <div class="login-field"><span class="field-icon">🔒</span><input type="password" id="password" placeholder="Contraseña" required><button type="button" class="show-password" onclick="mostrarPassword()">◉</button></div>
+            <a href="mailto:info@cosrecrh.com" class="forgot">¿Olvidó su contraseña?</a>
+            <button type="submit" class="login-button">Acceder</button>
+        </form>
+        <div class="demo-box"><strong>🔑 DATOS PARA LA SIMULACIÓN</strong><br>Usuario: <strong>demo</strong><br>Contraseña: <strong>demo123</strong></div>
+        <div class="login-contact"><strong>☎</strong> +51 973 241 104 &nbsp;&nbsp; +51 950 408 372<br><strong>✉</strong> info@cosrecrh.com</div>
+        <p class="login-help">¿Necesitas ayuda?</p>
+        <a href="#" class="back-home" onclick="volverInicio(); return false;">← Volver a la página principal</a>
+    </div></div>
+</div>
+
+<!-- PANEL AULA -->
+<div id="panelPage">
+    <div class="panel-top"><div class="panel-top-inner">
+        <div><h2>🎓 Aula Virtual - MANUEL SCORZA TORRE TEC</h2><span>Bienvenido, <b>demo</b> | Simulación</span></div>
+        <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div></div>
+    <div class="panel-wrap">
+        <div id="listaCursos">
+            <div class="panel-hero">
+                <div><h2>👋 Hola, demo ¡Elige tu próximo curso!</h2><p>3 carreras: Construcción Civil, Producción Agropecuaria y Arquitectura de Plataformas. Matricúlate en un clic.</p></div>
+                <div class="badge-mis-cursos">📚 Mis cursos: <span id="contadorCursos">0</span></div>
+            </div>
+            <div class="panel-tabs">
+                <button class="tab-btn active" onclick="filtrarCursos('todos', this)">Todos los cursos</button>
+                <button class="tab-btn" onclick="filtrarCursos('mis', this)">Mis cursos matriculados</button>
+                <button class="tab-btn" onclick="filtrarCursos('informatica', this)">Arquitectura de Plataformas</button>
+                <button class="tab-btn" onclick="filtrarCursos('construccion', this)">Construcción Civil</button>
+                <button class="tab-btn" onclick="filtrarCursos('agropecuaria', this)">Producción Agropecuaria</button>
+            </div>
+            <div class="aula-grid" id="gridCursos"></div>
+            <p id="sinCursos" style="display:none;text-align:center;color:#66717d;padding:30px;">Aún no te has matriculado en ningún curso. ¡Elige uno arriba!</p>
+        </div>
+
+        <div id="detalleCurso">
+            <div class="detalle-top">
+                <button class="btn-volver" onclick="volverALista()">← Volver a mis cursos</button>
+                <span id="detalleCategoria" style="color:#66717d;font-size:13px;"></span>
+            </div>
+            <div class="detalle-card">
+                <div class="detalle-banner"><img id="detalleImg" src="" alt=""><div class="detalle-banner-info"><h2 id="detalleTitulo"></h2><p id="detalleDesc"></p></div></div>
+                <div class="detalle-body">
+                    <div class="progreso-box">
+                        <div class="progreso-top"><h3>📊 Tu avance en este curso</h3><div class="progreso-num" id="progresoNum">0%</div></div>
+                        <div class="barra"><div class="barra-fill" id="barraFill"></div></div>
+                        <p class="progreso-text" id="progresoTexto">0 de 0 temas completados. Marca el check cuando termines un tema y tu avance subirá.</p>
+                    </div>
+                    <div class="detalle-cols">
+                        <div>
+                            <h3 style="color:#102b46;margin-bottom:14px;">📚 Temas del curso - Videos y PPTs</h3>
+                            <div id="listaTemas"></div>
+                        </div>
+                        <div class="notas-box">
+                            <h3>🏆 Mis calificaciones</h3>
+                            <p>Estas notas son de ejemplo para la simulación. Cuando completas un tema, se desbloquea su nota.</p>
+                            <table class="tabla-notas"><thead><tr><th>Evaluación</th><th>Nota</th><th>Estado</th></tr></thead><tbody id="tablaNotas"></tbody></table>
+                            <div class="promedio-box">PROMEDIO FINAL<br><b id="promedioFinal">--</b><br><span style="font-size:12px;">Sobre 20 puntos</span></div>
+                            <div class="mensaje-aprobado" id="mensajeAprobado">Completa los temas para ver tu promedio</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><b id="modalTitle">Material</b><div><button class="btn-abrir-google" onclick="abrirEnGoogle()">↗ ABRIR EN GOOGLE</button> <button onclick="cerrarModal()">✕ CERRAR</button></div></div><iframe id="modalFrame" src=""></iframe></div></div>
+
+<div class="modal-matricula" id="modalMatricula">
+  <div class="matricula-box">
+    <h2>📝 Formulario de Matrícula</h2>
+    <p>Completa tus datos para matricularte. Estos datos son para tu ficha de matrícula del instituto.</p>
+    <div class="matricula-curso" id="matriculaCursoInfo">Curso: -</div>
+    <form onsubmit="confirmarMatricula(event)">
+      <label>👤 Nombres y Apellidos *</label><input id="mat-nombre" type="text" placeholder="Ej: Juan Perez Quispe" required>
+      <label>🪪 DNI *</label><input id="mat-dni" type="number" placeholder="Ej: 12345678" required>
+      <label>📱 Celular / WhatsApp *</label><input id="mat-celular" type="number" placeholder="Ej: 987654321" required>
+      <label>📧 Correo electrónico</label><input id="mat-correo" type="email" placeholder="Ej: juan@gmail.com">
+      <label>🎓 Carrera *</label>
+      <select id="mat-carrera" required>
+        <option value="">-- Elige tu carrera --</option>
+        <option>Arquitectura de Plataformas y Servicios de TI</option>
+        <option>Construcción Civil</option>
+        <option>Producción Agropecuaria</option>
+      </select>
+      <label>📚 Ciclo / Grado</label>
+      <select id="mat-ciclo"><option>1er Ciclo</option><option>2do Ciclo</option><option>3er Ciclo</option><option>4to Ciclo</option><option>5to Ciclo</option><option>6to Ciclo</option></select>
+      <label>🏠 Dirección / Distrito</label><input id="mat-direccion" type="text" placeholder="Ej: Acobamba - Huancavelica">
+      <label>📅 Fecha de nacimiento</label><input id="mat-nacimiento" type="date">
+      <button type="submit" class="btn-confirmar">✅ CONFIRMAR MATRÍCULA →</button>
+      <button type="button" class="btn-cancelar" onclick="cerrarMatricula()">Cancelar</button>
+    </form>
+  </div>
+</div>
+
+<script>
+let urlActual="";
+let cursoParaMatricular=null;
+function toggleMenu(){document.getElementById("menu").classList.toggle("active");}
+function abrirAula(){document.getElementById("mainPage").style.display="none";document.getElementById("loginPage").style.display="flex";document.getElementById("panelPage").style.display="none";document.body.style.background="#f7f7f4";window.scrollTo(0,0);}
+function volverInicio(){document.getElementById("loginPage").style.display="none";document.getElementById("panelPage").style.display="none";document.getElementById("mainPage").style.display="block";document.body.style.background="white";window.scrollTo(0,0);}
+function mostrarPassword(){const c=document.getElementById("password");c.type=c.type==="password"?"text":"password";}
+function enviarWhatsApp(event){event.preventDefault();const nombre=document.getElementById("nombre").value;const telefono=document.getElementById("telefono").value;const correo=document.getElementById("correo").value;const mensaje=document.getElementById("mensaje").value;const texto=`Hola, soy ${nombre}.\nTeléfono: ${telefono}\nCorreo: ${correo}\nMensaje: ${mensaje}`;window.open("https://wa.me/51973241104?text="+encodeURIComponent(texto),"_blank");}
+const USUARIO_DEMO="demo"; const PASSWORD_DEMO="demo123";
+document.getElementById("loginForm").addEventListener("submit",function(event){
+    event.preventDefault();
+    const usuario=document.getElementById("usuario").value.trim();
+    const password=document.getElementById("password").value;
+    if(usuario===USUARIO_DEMO && password===PASSWORD_DEMO){
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("panelPage").style.display="block";
+        window.scrollTo(0,0);
+        mostrarLista();
+        renderCursos('todos');
+    }else{ alert("Usuario o contraseña incorrectos.\n\nUsa para la simulación:\nUsuario: demo\nContraseña: demo123"); }
+});
+function cerrarSesion(){
+    document.getElementById("panelPage").style.display="none";
+    document.getElementById("loginPage").style.display="flex";
+    document.getElementById("usuario").value=""; document.getElementById("password").value="";
+}
+const LINK_INDICE="https://drive.google.com/file/d/1dkPzjkbSXnr3RKIxammhcY_rL1VeLHOM/preview";
+const L_ARQ_PPT1="https://drive.google.com/file/d/1m0AJ3UwCHyHJFVRXNt8TnEzE6zxtwZu4/preview";
+const L_ARQ_DOC1="https://drive.google.com/file/d/12Pkxm7LXgZ4E1voUkCHkXCvpiY9Bydg4/preview";
+const L_ARQ_DOC2="https://drive.google.com/file/d/14gYJBOPn2tNDiTdL7BqGpDu4oOBhb_Sl/preview";
+const L_ARQ2_PPT1="https://drive.google.com/file/d/1WhwfrvMCh6TBynRRzkqIncdSZ2vFhex1/preview";
+const L_ARQ2_PPT2="https://drive.google.com/file/d/1SQ7VOFeJXo6x47fRVftBUZD_Iuwx0cEE/preview";
+const L_ARQ2_DOC="https://drive.google.com/file/d/1Baem-K-d855gmYDUpUE23P1ORtHeH5RM/preview";
+const L_ARQ3_DOC1="https://drive.google.com/file/d/1TpH7VNHEOhg4j1qCN9Ggm0T8pEN-8PwG/preview";
+const L_ARQ3_DOC2="https://drive.google.com/file/d/1nS0208RB3p8viwJm-gs39SIAXvvA-9c5/preview";
+const L_ARQ3_PPT="https://drive.google.com/file/d/1kIbRPq-__vY1uAi5K38oJ-HoGiT5KC_f/preview";
+const L_ARQ3_DOC3="https://drive.google.com/file/d/1TImEhKtk34GXSxKYdk_hf1JkM0qjUJvO/preview";
+const L_CIVIL_PPT1="https://drive.google.com/file/d/1AWuvfe9ATpdQQhsc8yz0F5G2jBn-Q_uh/preview";
+const L_CIVIL_DOC1="https://drive.google.com/file/d/1imu4RvNDSj4v1Nvz1e-vY4DISCK_28aq/preview";
+const L_CIVIL_DOC2="https://drive.google.com/file/d/1JjJwcNxoM8zDnWoSEVrejYs3xCJy_0VU/preview";
+const L_CIVIL2_PPT1="https://drive.google.com/file/d/1ROPFGjVFrsfH24_zhMDnhAL9TbsuyODv/preview";
+const L_CIVIL2_DOC1="https://drive.google.com/file/d/1IcFp2operERZ3ZNbrNhrHNLYq3WvJea4/preview";
+const L_CIVIL2_DOC2="https://drive.google.com/file/d/1bDm1RtXCYdcfNdjItiCHpC9lq2yU8aH9/preview";
+const L_CIVIL2_PPT2="https://drive.google.com/file/d/11HeYTL-EpfNYucw1p_t6bsqtenQfXv7Y/preview";
+const L_CIVIL3_DOC1="https://drive.google.com/file/d/1MDO6dBqXvpfKeNEWTd0S4pccSokdaVtZ/preview";
+const L_CIVIL3_DOC2="https://drive.google.com/file/d/1J7vNjM97LA5edsPRmSsa6EaGYZMYxYYe/preview";
+const L_CIVIL3_DOC3="https://drive.google.com/file/d/1kYl3C6We0VwTgNCCQlD9DIe0Lrchexqo/preview";
+const L_AGRO_PPT="https://drive.google.com/file/d/1l1bb232UCSkGjLag5KU-wuJGNzId7Ss1/preview";
+const L_AGRO_DOC1="https://drive.google.com/file/d/1ZCml-WzcZdsaCTR1jw71KDOHXzCYZDHw/preview";
+const L_AGRO_DOC2="https://drive.google.com/file/d/1lsjcu6JklWoNYo6bY14gjIV875a982gC/preview";
+const L_AGRO2_PPT="https://drive.google.com/file/d/1kEAHJ-URQlvc_X2gXXQiWPi6c3MWnYdH/preview";
+const L_AGRO2_DOC="https://drive.google.com/file/d/1FdvGQghKhRPxn6vprcFZLeRXpvvE_GNk/preview";
+const L_AGRO3_PPT="https://drive.google.com/file/d/1T2tNgxubrlusVpS5PlNlnTDrkfiraPaE/preview";
+const L_AGRO3_DOC1="https://drive.google.com/file/d/1DCmZ9QvTtTTrTgx1ykdP0ANc32ZLme27/preview";
+const L_AGRO3_DOC2="https://drive.google.com/file/d/1QlRqeLFuaOzUvOJbwcn0BmTyJFEFaEYe/preview";
+const VIDEO_ARQ="https://www.youtube.com/embed/8VQTdeWhJgc";
+const VIDEO_CIVIL="https://www.youtube.com/embed/5Z6p3f0t0vY";
+const VIDEO_AGRO="https://www.youtube.com/embed/6Q0Q0Q0Q0Q0";
+const VIDEO_CULTIVO="https://www.youtube.com/embed/3X0X0X0X0X0";
+const VIDEO_LECHE="https://www.youtube.com/embed/5Z0Z0Z0Z0Z0";
+function crearTemas(base, links){
+  return [
+    {titulo: base+" - Tema 1: Introducción y conceptos básicos", tipo:"Video", desc:"Video explicativo + PPT de introducción. Conoce qué vas a aprender.", duracion:"12 min", nota: 16, url: links[0]},
+    {titulo: base+" - Tema 2: Materiales y herramientas", tipo:"PPT", desc:"PPT descargable con imágenes, materiales y ejemplos reales.", duracion:"PPT - 18 diapositivas", nota: 18, url: links[1]},
+    {titulo: base+" - Tema 3: Procedimiento paso a paso", tipo:"Video", desc:"Video práctico paso a paso con demostración en campo / taller.", duracion:"18 min", nota: 15, url: links[2]},
+    {titulo: base+" - Tema 4: Práctica guiada y ejercicios", tipo:"PPT", desc:"PPT + guía de práctica para que lo hagas tú mismo.", duracion:"PPT - 22 diapositivas", nota: 17, url: links[3]},
+    {titulo: base+" - Tema 5: Evaluación y proyecto final", tipo:"Tarea", desc:"Examen final + proyecto. Entrega tu trabajo para tu nota final.", duracion:"Evaluación", nota: 19, url: links[4]},
+  ];
+}
+const cursos=[
+  {id:1,titulo:"Ofimática 2024",cat:"informatica",catLabel:"Arquitectura de Plataformas",img:"https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=800",desc:"Word, Excel y PowerPoint desde cero hasta nivel intermedio.",duracion:"8 semanas",modalidad:"Virtual",precio:"S/ 120", temas: crearTemas("Ofimática", [LINK_INDICE, L_ARQ_PPT1, VIDEO_ARQ, L_ARQ_DOC1, L_ARQ_DOC2])},
+  {id:2,titulo:"Desarrollo Web",cat:"informatica",catLabel:"Arquitectura de Plataformas",img:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",desc:"Aprende HTML, CSS y JavaScript y crea tu primera página web real.",duracion:"12 semanas",modalidad:"Virtual",precio:"S/ 180", temas: crearTemas("Desarrollo Web", [VIDEO_ARQ, L_ARQ2_PPT1, VIDEO_ARQ, L_ARQ2_PPT2, L_ARQ2_DOC])},
+  {id:3,titulo:"Base de Datos",cat:"informatica",catLabel:"Arquitectura de Plataformas",img:"https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800",desc:"Diseña y gestiona bases de datos con MySQL y SQL.",duracion:"10 semanas",modalidad:"Virtual",precio:"S/ 150", temas: crearTemas("Base de Datos", [VIDEO_ARQ, L_ARQ3_PPT, VIDEO_ARQ, L_ARQ3_DOC1, L_ARQ3_DOC2])},
+  {id:4,titulo:"Soporte Técnico",cat:"informatica",catLabel:"Arquitectura de Plataformas",img:"https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800",desc:"Reparación, mantenimiento y formateo de computadoras.",duracion:"8 semanas",modalidad:"Virtual",precio:"S/ 130", temas: crearTemas("Soporte Técnico", [VIDEO_ARQ, L_ARQ3_PPT, VIDEO_ARQ, L_ARQ3_DOC3, L_ARQ_DOC1])},
+  {id:5,titulo:"Redes e Internet",cat:"informatica",catLabel:"Arquitectura de Plataformas",img:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800",desc:"Instalación y configuración de redes, wifi y cableado.",duracion:"8 semanas",modalidad:"Virtual",precio:"S/ 140", temas: crearTemas("Redes", [VIDEO_ARQ, L_ARQ_PPT1, VIDEO_ARQ, L_ARQ2_DOC, L_ARQ3_DOC1])},
+  {id:6,titulo:"Topografía y Levantamiento Topográfico",cat:"construccion",catLabel:"Construcción Civil",img:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800",desc:"Uso de estación total, nivel, GPS y planos topográficos.",duracion:"10 semanas",modalidad:"Virtual + Práctica",precio:"S/ 220", temas: crearTemas("Topografía", [VIDEO_CIVIL, L_CIVIL_PPT1, VIDEO_CIVIL, L_CIVIL_DOC1, L_CIVIL_DOC2])},
+  {id:7,titulo:"Metrados y Presupuestos de Obra",cat:"construccion",catLabel:"Construcción Civil",img:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800",desc:"Calcula metrados, costos unitarios y presupuestos reales.",duracion:"8 semanas",modalidad:"Virtual",precio:"S/ 200", temas: crearTemas("Metrados", [VIDEO_CIVIL, L_CIVIL2_PPT1, VIDEO_CIVIL, L_CIVIL2_PPT2, L_CIVIL2_DOC1])},
+  {id:8,titulo:"Albañilería y Acabados",cat:"construccion",catLabel:"Construcción Civil",img:"https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800",desc:"Muros, tarrajeo, encofrado, vaciado y acabados.",duracion:"8 semanas",modalidad:"Presencial / Práctica",precio:"S/ 180", temas: crearTemas("Albañilería", [VIDEO_CIVIL, L_CIVIL2_DOC2, VIDEO_CIVIL, L_CIVIL3_DOC1, L_CIVIL3_DOC2])},
+  {id:9,titulo:"Instalaciones Sanitarias y Eléctricas",cat:"construccion",catLabel:"Construcción Civil",img:"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800",desc:"Instalación de agua, desagüe, electricidad y planos.",duracion:"8 semanas",modalidad:"Virtual + Práctica",precio:"S/ 190", temas: crearTemas("Instalaciones", [VIDEO_CIVIL, L_CIVIL_PPT1, VIDEO_CIVIL, L_CIVIL_DOC1, L_CIVIL3_DOC3])},
+  {id:10,titulo:"Supervisión y Seguridad en Obra",cat:"construccion",catLabel:"Construcción Civil",img:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800",desc:"Supervisa obras, controla calidad y aplica normas de seguridad.",duracion:"6 semanas",modalidad:"Virtual",precio:"S/ 170", temas: crearTemas("Supervisión", [VIDEO_CIVIL, L_CIVIL2_PPT1, VIDEO_CIVIL, L_CIVIL3_DOC1, L_CIVIL3_DOC2])},
+  {id:11,titulo:"Diseño y Análisis Estructural",cat:"construccion",catLabel:"Construcción Civil",img:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800",desc:"Modelado en SAP2000 y ETABS, diseño sismorresistente.",duracion:"12 semanas",modalidad:"Virtual + En vivo",precio:"S/ 250", temas: crearTemas("Diseño Estructural", [VIDEO_CIVIL, L_CIVIL2_PPT2, VIDEO_CIVIL, L_CIVIL2_DOC1, L_CIVIL_DOC2])},
+  {id:12,titulo:"AutoCAD 2D y 3D para Construcción",cat:"construccion",catLabel:"Construcción Civil",img:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800",desc:"Dibujo técnico profesional en AutoCAD.",duracion:"6 semanas",modalidad:"Virtual",precio:"S/ 140", temas: crearTemas("AutoCAD", [VIDEO_CIVIL, L_CIVIL_PPT1, VIDEO_CIVIL, L_CIVIL_DOC2, L_CIVIL3_DOC3])},
+  {id:13,titulo:"Crianza de Ganado Vacuno y Ovino",cat:"agropecuaria",catLabel:"Producción Agropecuaria",img:"https://images.unsplash.com/photo-1500595046743-cd271dcef727?w=800",desc:"Manejo, alimentación y reproducción de ganado.",duracion:"10 semanas",modalidad:"Virtual + Campo",precio:"S/ 180", temas: crearTemas("Crianza de Ganado", [VIDEO_AGRO, L_AGRO_PPT, VIDEO_AGRO, L_AGRO_DOC1, L_AGRO_DOC2])},
+  {id:14,titulo:"Sanidad Animal y Vacunación",cat:"agropecuaria",catLabel:"Producción Agropecuaria",img:"https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=800",desc:"Prevención de enfermedades, vacunación y primeros auxilios.",duracion:"6 semanas",modalidad:"Virtual + Práctica",precio:"S/ 150", temas: crearTemas("Sanidad Animal", [VIDEO_AGRO, L_AGRO_PPT, VIDEO_AGRO, L_AGRO_DOC1, L_AGRO_DOC2])},
+  {id:15,titulo:"Cultivo de Hortalizas y Papas",cat:"agropecuaria",catLabel:"Producción Agropecuaria",img:"https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800",desc:"Siembra, abonado, control de plagas y cosecha.",duracion:"8 semanas",modalidad:"Virtual + Campo",precio:"S/ 160", temas: crearTemas("Cultivo de Hortalizas", [VIDEO_CULTIVO, L_AGRO2_PPT, VIDEO_CULTIVO, L_AGRO2_DOC, L_AGRO_DOC1])},
+  {id:16,titulo:"Manejo de Suelos, Riego y Abonos",cat:"agropecuaria",catLabel:"Producción Agropecuaria",img:"https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800",desc:"Prepara tu suelo, riego por goteo y abonos orgánicos.",duracion:"6 semanas",modalidad:"Virtual",precio:"S/ 140", temas: crearTemas("Suelos y Riego", [VIDEO_CULTIVO, L_AGRO2_PPT, VIDEO_CULTIVO, L_AGRO2_DOC, L_AGRO_DOC2])},
+  {id:17,titulo:"Producción Lechera y Derivados",cat:"agropecuaria",catLabel:"Producción Agropecuaria",img:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800",desc:"Ordeño higiénico, queso, yogurt y manejo de leche.",duracion:"8 semanas",modalidad:"Virtual + Práctica",precio:"S/ 170", temas: crearTemas("Producción Lechera", [VIDEO_LECHE, L_AGRO3_PPT, VIDEO_LECHE, L_AGRO3_DOC1, L_AGRO3_DOC2])},
+  {id:18,titulo:"Crianza de Cuyes y Gallinas",cat:"agropecuaria",catLabel:"Producción Agropecuaria",img:"https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800",desc:"Crianza rentable de cuyes y gallinas ponedoras.",duracion:"6 semanas",modalidad:"Virtual",precio:"S/ 120", temas: crearTemas("Cuyes y Gallinas", [VIDEO_AGRO, L_AGRO_PPT, VIDEO_AGRO, L_AGRO_DOC1, L_AGRO3_DOC1])},
+  {id:19,titulo:"Emprendimiento Agropecuario",cat:"agropecuaria",catLabel:"Producción Agropecuaria",img:"https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800",desc:"Convierte tu chacra en negocio: costos, ventas y formalización.",duracion:"6 semanas",modalidad:"Virtual",precio:"S/ 130", temas: crearTemas("Emprendimiento", [VIDEO_LECHE, L_AGRO3_PPT, VIDEO_CULTIVO, L_AGRO3_DOC2, L_AGRO2_DOC])},
+];
+let matriculados = new Set();
+let progreso = {};
+let filtroActual = 'todos';
+let cursoActual = null;
+function renderCursos(filtro){
+  filtroActual = filtro;
+  const grid = document.getElementById("gridCursos");
+  const sin = document.getElementById("sinCursos");
+  let lista = cursos;
+  if(filtro === 'mis'){ lista = cursos.filter(c => matriculados.has(c.id)); }
+  else if(filtro !== 'todos'){ lista = cursos.filter(c => c.cat === filtro); }
+  if(lista.length === 0){
+    grid.innerHTML = "";
+    sin.style.display = "block";
+    return;
+  }
+  sin.style.display = "none";
+  grid.innerHTML = lista.map(c => {
+    const esta = matriculados.has(c.id);
+    const comp = progreso[c.id] ? progreso[c.id].size : 0;
+    const porc = esta ? Math.round((comp / c.temas.length)*100) : 0;
+    return `
+    <article class="aula-card">
+      <img src="${c.img}" alt="${c.titulo}">
+      <div class="aula-info">
+        <span class="aula-cat">${c.catLabel}</span>
+        <h3>${c.titulo}</h3>
+        <p>${c.desc}</p>
+        <div class="aula-meta"><span>⏱ <b>${c.duracion}</b></span><span>💻 <b>${c.modalidad}</b></span><span>💰 <b>${c.precio}</b></span></div>
+        ${esta ? `<div style="background:#f5f7fa;border-radius:10px;padding:10px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>Avance</span><b>${porc}%</b></div><div style="height:8px;background:#e2e7eb;border-radius:999px;overflow:hidden;"><div style="height:100%;width:${porc}%;background:linear-gradient(90deg,#0875b4,#12a5ca)"></div></div></div><button class="btn-matriculado" onclick="verCurso(${c.id})">✅ Matriculado - Entrar al curso →</button>`
+          : `<button class="btn-matricular" onclick="toggleMatricula(${c.id})">Matricularme ahora →</button>`
+        }
+      </div>
+    </article>`;
+  }).join("");
+}
+function toggleMatricula(id){
+  const curso = cursos.find(c=>c.id===id);
+  if(matriculados.has(id)){ verCurso(id); return; }
+  cursoParaMatricular = curso;
+  document.getElementById("matriculaCursoInfo").innerHTML = "<b>📚 Curso:</b> " + curso.titulo + "<br><b>🏫 Carrera:</b> " + curso.catLabel + " | <b>💰 Precio:</b> " + curso.precio + " | <b>⏱ Duración:</b> " + curso.duracion;
+  const guardado = JSON.parse(localStorage.getItem("datosMatricula")||"{}");
+  if(guardado.nombre) document.getElementById("mat-nombre").value = guardado.nombre;
+  if(guardado.dni) document.getElementById("mat-dni").value = guardado.dni;
+  if(guardado.celular) document.getElementById("mat-celular").value = guardado.celular;
+  if(guardado.correo) document.getElementById("mat-correo").value = guardado.correo;
+  document.getElementById("modalMatricula").classList.add("open");
+}
+function cerrarMatricula(){ document.getElementById("modalMatricula").classList.remove("open"); }
+function confirmarMatricula(event){
+  event.preventDefault();
+  const nombre = document.getElementById("mat-nombre").value.trim();
+  const dni = document.getElementById("mat-dni").value.trim();
+  const celular = document.getElementById("mat-celular").value.trim();
+  const correo = document.getElementById("mat-correo").value.trim();
+  const carrera = document.getElementById("mat-carrera").value;
+  const ciclo = document.getElementById("mat-ciclo").value;
+  const direccion = document.getElementById("mat-direccion").value.trim();
+  const nacimiento = document.getElementById("mat-nacimiento").value;
+  if(!nombre || !dni || !celular || !carrera){ alert("Por favor llena Nombre, DNI, Celular y Carrera"); return; }
+  const datos = {nombre, dni, celular, correo, carrera, ciclo, direccion, nacimiento, curso: cursoParaMatricular.titulo};
+  localStorage.setItem("datosMatricula", JSON.stringify(datos));
+  let matriculas = JSON.parse(localStorage.getItem("matriculas")||"[]");
+  matriculas.push({fecha: new Date().toLocaleString(), ...datos});
+  localStorage.setItem("matriculas", JSON.stringify(matriculas));
+  matriculados.add(cursoParaMatricular.id);
+  progreso[cursoParaMatricular.id] = new Set();
+  document.getElementById("contadorCursos").textContent = matriculados.size;
+  cerrarMatricula();
+  alert("✅ ¡Matrícula exitosa!\n\nEstudiante: " + nombre + "\nDNI: " + dni + "\nCurso: " + cursoParaMatricular.titulo + "\nCarrera: " + carrera + "\n\nAhora dale a 'Entrar al curso' para ver tus temas, videos, PPTs y notas.");
+  // YA NO SE ENVIA NADA POR WHATSAPP - SOLO SE GUARDA LA MATRICULA
+  renderCursos(filtroActual);
+}
+function filtrarCursos(filtro, btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderCursos(filtro);
+}
+function mostrarLista(){
+  document.getElementById("listaCursos").style.display="block";
+  document.getElementById("detalleCurso").style.display="none";
+  window.scrollTo(0,0);
+}
+function volverALista(){
+  mostrarLista();
+  renderCursos(filtroActual);
+}
+function verCurso(id){
+  const curso = cursos.find(c=>c.id===id);
+  cursoActual = curso;
+  if(!progreso[id]) progreso[id]=new Set();
+  document.getElementById("listaCursos").style.display="none";
+  document.getElementById("detalleCurso").style.display="block";
+  document.getElementById("detalleImg").src = curso.img;
+  document.getElementById("detalleTitulo").textContent = curso.titulo;
+  document.getElementById("detalleDesc").textContent = curso.desc + " | " + curso.duracion + " | " + curso.modalidad;
+  document.getElementById("detalleCategoria").textContent = curso.catLabel + " • " + curso.precio;
+  renderDetalle();
+  window.scrollTo(0,0);
+}
+function renderDetalle(){
+  const curso = cursoActual;
+  const compSet = progreso[curso.id];
+  const total = curso.temas.length;
+  const comp = compSet.size;
+  const porc = Math.round((comp/total)*100);
+  document.getElementById("progresoNum").textContent = porc + "%";
+  document.getElementById("barraFill").style.width = porc + "%";
+  document.getElementById("progresoTexto").textContent = comp + " de " + total + " temas completados. " + (porc===100 ? "🎉 ¡Felicidades! Terminaste el curso." : "Marca el check cuando termines un tema y tu avance subirá.");
+  document.getElementById("listaTemas").innerHTML = curso.temas.map((t,i)=>{
+    const hecho = compSet.has(i);
+    const tagClass = t.tipo==="Video" ? "tag-video" : t.tipo==="PPT" ? "tag-ppt" : "tag-tarea";
+    const icono = t.tipo==="Video" ? "🎥" : t.tipo==="PPT" ? "📊" : "📝";
+    const btnTexto = t.tipo==="Video" ? "Ver video" : t.tipo==="PPT" ? "Ver PPT" : "Ver tarea";
+    return `
+    <div class="tema-item ${hecho?'completado':''}">
+      <input type="checkbox" class="tema-check" ${hecho?'checked':''} onchange="toggleTema(${i})">
+      <div class="tema-info">
+        <h4>${hecho?'✅ ':''}${t.titulo}</h4>
+        <p>${t.desc}</p>
+        <span class="tema-tag ${tagClass}">${icono} ${t.tipo} • ${t.duracion}</span>
+      </div>
+      <button class="btn-material" onclick="verMaterial(${i})">${btnTexto}</button>
+    </div>`;
+  }).join("");
+  let suma = 0; let cont = 0;
+  document.getElementById("tablaNotas").innerHTML = curso.temas.map((t,i)=>{
+    const hecho = compSet.has(i);
+    let notaMostrar = hecho ? t.nota : "—";
+    let estado = hecho ? "✅ Calificado" : "🔒 Pendiente";
+    let clase = "";
+    if(hecho){ suma+=t.nota; cont++; if(t.nota>=16) clase="nota-alta"; else if(t.nota>=13) clase="nota-media"; else clase="nota-baja"; }
+    return `<tr><td>${t.tipo} - Tema ${i+1}</td><td class="${clase}">${notaMostrar}</td><td>${estado}</td></tr>`;
+  }).join("");
+  const prom = cont>0 ? (suma/cont).toFixed(1) : "--";
+  document.getElementById("promedioFinal").textContent = prom;
+  const msg = document.getElementById("mensajeAprobado");
+  if(cont===0){ msg.textContent="Completa los temas para ver tu promedio"; msg.style.background="#fff3d6"; msg.style.color="#9a6a00"; }
+  else if(parseFloat(prom)>=13){ msg.textContent="✅ ¡Vas aprobando! Sigue así, demo"; msg.style.background="#e8f8ef"; msg.style.color="#1a9a4a"; }
+  else { msg.textContent="⚠️ Necesitas mejorar un poco, tú puedes"; msg.style.background="#ffeef0"; msg.style.color="#d6336c"; }
+}
+function toggleTema(index){
+  const set = progreso[cursoActual.id];
+  if(set.has(index)) set.delete(index); else set.add(index);
+  renderDetalle();
+  renderCursos(filtroActual);
+}
+function verMaterial(index){
+  const t = cursoActual.temas[index];
+  urlActual = t.url;
+  document.getElementById("modalTitle").innerText = t.titulo;
+  document.getElementById("modalFrame").src = t.url;
+  document.getElementById("modal").classList.add("open");
+  if(!progreso[cursoActual.id].has(index)){
+    progreso[cursoActual.id].add(index);
+    renderDetalle();
+  }
+}
+function abrirEnGoogle(){ if(urlActual) window.open(urlActual, "_blank"); }
+function cerrarModal(){
+  document.getElementById("modal").classList.remove("open");
+  document.getElementById("modalFrame").src="";
+}
+</script>
+</body>
+</html>
